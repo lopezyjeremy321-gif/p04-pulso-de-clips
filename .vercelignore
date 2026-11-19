@@ -1,0 +1,9 @@
+*.log
+*.err
+docs/
+tests/
+test-results/
+coverage/
+.env*
+lh-*.log
+scripts/con-groq.ps1

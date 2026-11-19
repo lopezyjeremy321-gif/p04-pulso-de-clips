@@ -1,0 +1,115 @@
+{
+  "facts": {
+    "demo": true,
+    "periodo": {
+      "desde": "2026-11-04",
+      "hasta": "2026-11-10"
+    },
+    "vistas": 121577,
+    "vistas_previas": 106894,
+    "variacion_pct": 13.7,
+    "clips_publicados": 12,
+    "retencion_pct": 64.3,
+    "retencion_previa_pct": 71.6,
+    "plataformas": [
+      {
+        "plataforma": "shorts",
+        "vistas": 40883,
+        "variacion_pct": 378.3,
+        "retencion_pct": 70.3,
+        "clips": 5
+      },
+      {
+        "plataforma": "reels",
+        "vistas": 16461,
+        "variacion_pct": -15,
+        "retencion_pct": 50.9,
+        "clips": 3
+      },
+      {
+        "plataforma": "tiktok",
+        "vistas": 64233,
+        "variacion_pct": -18.7,
+        "retencion_pct": 63.9,
+        "clips": 4
+      }
+    ],
+    "mejores_franjas": [
+      {
+        "dia": "martes",
+        "franja": "15–18 h",
+        "indice_vistas": 2.1,
+        "clips": 4
+      },
+      {
+        "dia": "lunes",
+        "franja": "18–21 h",
+        "indice_vistas": 2,
+        "clips": 5
+      },
+      {
+        "dia": "domingo",
+        "franja": "18–21 h",
+        "indice_vistas": 1.9,
+        "clips": 11
+      }
+    ],
+    "top_clips": [
+      {
+        "id": "c-0158",
+        "plataforma": "tiktok",
+        "indice_vistas": 5.3,
+        "retencion_pct": 87.5
+      },
+      {
+        "id": "c-0200",
+        "plataforma": "shorts",
+        "indice_vistas": 2.5,
+        "retencion_pct": 94.2
+      },
+      {
+        "id": "c-0234",
+        "plataforma": "tiktok",
+        "indice_vistas": 2.8,
+        "retencion_pct": 87.1
+      }
+    ],
+    "alertas": [
+      {
+        "tipo": "caida_vistas",
+        "plataforma": "reels",
+        "valor_pct": -15
+      },
+      {
+        "tipo": "caida_vistas",
+        "plataforma": "tiktok",
+        "valor_pct": -18.7
+      },
+      {
+        "tipo": "caida_retencion",
+        "plataforma": null,
+        "valor_pct": -7.3
+      }
+    ]
+  },
+  "summary": {
+    "progress": [
+      "Vistas totales 121.577, 13,7 % más que la semana anterior.",
+      "Clips publicados: 12, con retención media 64,3 %, caída de 7,3 % respecto a la previa.",
+      "Plataformas: Shorts 40.883 vistas (+378,3 %) y 5 clips; Reels 16.461 vistas (-15 %) y 3 clips; TikTok 64.233 vistas (-18,7 %) y 4 clips."
+    ],
+    "plans": [
+      "Priorizar franjas de martes 15-18 h y lunes 18-21 h, donde la actividad es mayor.",
+      "Promocionar los clips c-0158, c-0200 y c-0234 en Shorts y TikTok, aprovechando su alto índice de vistas.",
+      "Reducir la frecuencia en Reels, analizando su rendimiento negativo."
+    ],
+    "problems": [
+      "Alertas: caída de vistas en Reels (-15 %) y TikTok (-18,7 %).",
+      "Caída de retención media 7,3 % en todas las plataformas.",
+      "Se requiere revisar la estrategia de contenido para evitar más pérdidas."
+    ]
+  },
+  "modelo": "openai/gpt-oss-20b",
+  "fuente": "groq",
+  "grabado": "2026-11-18"
+}
