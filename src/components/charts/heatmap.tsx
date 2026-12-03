@@ -48,7 +48,7 @@ export function Heatmap({ m }: { m: Metrics }) {
       <div className="relative" onPointerLeave={() => setTip(null)}>
         <div role="grid" aria-label="Rendimiento por día y franja horaria" aria-describedby={`${uid}-sr`} className="grid gap-1" style={{ gridTemplateColumns: "3.75rem repeat(7, minmax(0, 1fr))" }}>
           <div role="row" className="contents">
-            <span role="columnheader" aria-label="Franja horaria" />
+            <span role="columnheader"><span className="sr-only">Franja horaria</span></span>
             {CORTO.map((c, d) => <span key={c} role="columnheader" aria-label={DIAS[d]} className="pb-1 text-center text-sm text-muted">{c}</span>)}
           </div>
           {FRANJAS.map((fr, f) => (

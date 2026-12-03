@@ -189,6 +189,7 @@ export function Dashboard() {
 
         <footer className="border-t border-border pt-6 text-sm text-muted">
           <p className="m-0 max-w-[65ch]">Pulso de clips es un proyecto de portafolio. Todos los clips, títulos y cifras de la demostración son inventados. Tipografía Figtree (SIL OFL).</p>
+          <p className="mt-3 mb-0"><a className="underline underline-offset-2" href="https://jeiperd-servicios.vercel.app/es/">Más servicios de Jeiperd Solutions</a></p>
         </footer>
       </main>
     </div>

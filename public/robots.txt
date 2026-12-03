@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://p04-pulso-de-clips.vercel.app/sitemap.xml

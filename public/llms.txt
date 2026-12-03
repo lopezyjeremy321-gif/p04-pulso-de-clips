@@ -1,0 +1,10 @@
+# Pulso de clips
+
+> Proyecto de portafolio: panel de métricas de clips cortos (vistas, retención, rendimiento por clip) con resumen semanal. Usa datos sintéticos de demostración o un CSV propio, que se procesa en el navegador.
+
+## Páginas
+- [Pulso de clips · cuánto rinde cada clip](https://p04-pulso-de-clips.vercel.app/): Panel de métricas de clips cortos con resumen semanal. Datos sintéticos de demostración o los tuyos, procesados en tu navegador.
+- [CSV de ejemplo](https://p04-pulso-de-clips.vercel.app/datos-demo.csv): datos sintéticos con el formato que acepta el panel.
+
+## Más
+- Hecho por Jeiperd Solutions. Todos los servicios y casos: https://jeiperd-servicios.vercel.app/all-services/
