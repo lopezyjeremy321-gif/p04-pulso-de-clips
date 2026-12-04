@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Copy, Sparkles } from "lucide-react";
+import { Check, Copy, PenLine } from "lucide-react";
 import type { Facts } from "@/lib/summary/facts";
 import { templateSummary } from "@/lib/summary/template";
 import type { Summary } from "@/lib/summary/validate";
@@ -77,8 +77,8 @@ export function WeeklySummary({ facts, titulos, demo }: { facts: Facts; titulos:
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button variant="primary" onClick={generar} disabled={cargando}>
-          <Sparkles aria-hidden />
+        <Button onClick={generar} disabled={cargando}>
+          <PenLine aria-hidden />
           {cargando ? "Redactando…" : "Redactar con IA"}
         </Button>
         <Button onClick={copiar}>{copiado ? <Check aria-hidden /> : <Copy aria-hidden />}{copiado ? "Resumen copiado" : "Copiar resumen"}</Button>

@@ -36,7 +36,7 @@ function Seccion({ id, titulo, children, descr }: { id: string; titulo: React.Re
   );
 }
 
-export function Dashboard() {
+export function Dashboard({ faq }: { faq?: React.ReactNode }) {
   const [clips, setClips] = useState<Clip[]>(demoClips);
   const [demo, setDemo] = useState(true);
   const [origen, setOrigen] = useState("");
@@ -75,7 +75,7 @@ export function Dashboard() {
       </header>
 
       <main id="contenido" className="mx-auto w-full min-w-0 max-w-[68rem] px-4 pb-16 pt-6 sm:px-6 lg:col-start-2 lg:px-10 lg:pt-10">
-        <h1 className="m-0 text-3xl font-bold leading-tight sm:text-4xl">Cuánto rinde cada clip</h1>
+        <h1 className="m-0 text-3xl font-bold leading-tight sm:text-4xl">Panel de métricas de clips cortos: cuánto rinde cada clip</h1>
 
         <div className="mt-4 flex items-start gap-3 rounded-[6px] border border-border-strong bg-surface p-3 text-sm" role="note">
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -144,7 +144,7 @@ export function Dashboard() {
             <Seccion
               id="repetir"
               titulo="Los 5 clips que conviene repetir"
-              descr="Puntuación de 0 a 100 que combina vistas frente a la mediana de su plataforma (45 %), retención (35 %) e interacción (20 %). La razón sale de las cifras reales de cada clip."
+              descr="Puntuación de 0 a 100 que combina vistas frente a la mediana de su plataforma (45 %), retención (35 %) e interacción (20 %). La razón sale de las cifras de cada clip."
             >
               <TopClips top={m.top5} />
             </Seccion>
@@ -186,6 +186,8 @@ export function Dashboard() {
             onReset={() => { setClips(demoClips); setDemo(true); setOrigen(""); setFiltro("todas"); }}
           />
         </Seccion>
+
+        {faq}
 
         <footer className="border-t border-border pt-6 text-sm text-muted">
           <p className="m-0 max-w-[65ch]">Pulso de clips es un proyecto de portafolio. Todos los clips, títulos y cifras de la demostración son inventados. Tipografía Figtree (SIL OFL).</p>

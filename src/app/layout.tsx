@@ -14,9 +14,9 @@ const figtree = localFont({
 });
 
 const URL_PROD = "https://p04-pulso-de-clips.vercel.app";
-const TITULO = "Pulso de clips · cuánto rinde cada clip";
+const TITULO = "Panel de métricas de clips cortos para creadores | Jeiperd";
 const DESCRIPCION =
-  "Panel de métricas de clips cortos con resumen semanal. Datos sintéticos de demostración o los tuyos, procesados en tu navegador.";
+  "Panel de métricas para Shorts, Reels y TikTok: vistas, retención, mejores horas y resumen semanal, con tus datos en el navegador. Prueba la demo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(URL_PROD),
@@ -47,6 +47,7 @@ const JSON_LD = JSON.stringify({
   isPartOf: { "@type": "WebSite", name: "Pulso de clips", url: `${URL_PROD}/` },
   primaryImageOfPage: `${URL_PROD}/og.png`,
   publisher: { "@type": "Organization", name: "Jeiperd Solutions", url: "https://jeiperd-servicios.vercel.app/" },
+  author: { "@type": "Person", name: "Jeremy López", url: "https://jeiperd-servicios.vercel.app/" },
 }).replace(/</g, "\\u003c");
 
 export const viewport: Viewport = {

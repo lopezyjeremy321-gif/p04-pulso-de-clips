@@ -1,0 +1,204 @@
+{
+  "/": [
+    {
+      "q": "¿Qué es Pulso de clips y para qué sirve?",
+      "a": "Es un panel de métricas para clips cortos de Shorts, Reels y TikTok. Muestra la tendencia de vistas, la retención por duración, las mejores horas para publicar, los clips que conviene repetir y un resumen semanal."
+    },
+    {
+      "q": "¿Los datos que se ven en el panel son de una cuenta de verdad?",
+      "a": "No. Son 250 clips sintéticos generados por un script con semilla fija. No pertenecen a ninguna cuenta ni a ninguna red social, y el panel lo indica arriba."
+    },
+    {
+      "q": "¿Puedo ver las métricas de mis propios Shorts, Reels o TikToks en este panel?",
+      "a": "Sí, si los exportas a un CSV o JSON con las columnas que pide el panel y lo subes en la sección «Tus datos». El panel no se conecta a tus cuentas: trabaja con el archivo que tú le das."
+    },
+    {
+      "q": "¿Qué columnas necesita el CSV para importar mis clips?",
+      "a": "id, titulo, plataforma, publicado, duracion_s, vistas_7d, likes, comentarios, compartidos y seg_vistos, con esa cabecera exacta y sin columnas de más. Va un clip por fila."
+    },
+    {
+      "q": "¿Qué valores acepta la columna plataforma?",
+      "a": "shorts, reels o tiktok. Cualquier otro valor, como facebook, da un error que indica la fila y el campo."
+    },
+    {
+      "q": "¿En qué formato va la fecha de publicación de cada clip?",
+      "a": "AAAA-MM-DDTHH:mm, en hora local y sin zona horaria. Por ejemplo, 2026-10-10T20:00. Las fechas u horas que no existen se rechazan."
+    },
+    {
+      "q": "¿Cuál es el tamaño máximo de archivo que puedo subir?",
+      "a": "Hasta 2 MB y 5.000 filas. El tamaño se comprueba antes de leer el archivo, así que uno enorme se rechaza enseguida con un mensaje claro."
+    },
+    {
+      "q": "¿Qué pasa si subo un archivo con un millón de filas?",
+      "a": "Se rechaza en unos segundos con un aviso de que el máximo es 2 MB, y el panel sigue mostrando los datos que tenías. La página no se cuelga."
+    },
+    {
+      "q": "¿Mis datos se suben a algún servidor al importar el archivo?",
+      "a": "No. El archivo se procesa en tu navegador. Solo si pides un resumen con IA viajan al servidor las cifras agregadas de la semana, nunca los títulos de tus clips."
+    },
+    {
+      "q": "¿Qué es la columna vistas_7d y de dónde la saco?",
+      "a": "Son las vistas que tuvo cada clip en sus primeros 7 días. Es una columna que define este proyecto, así que tendrás que calcularla o mapearla desde el exporte de cada red."
+    },
+    {
+      "q": "¿Cómo se calcula la retención de un clip en el panel?",
+      "a": "Segundos vistos de media divididos entre la duración del clip. La media por tramo de duración se pondera por vistas, para que un clip con pocas vistas no pese lo mismo que uno muy visto."
+    },
+    {
+      "q": "¿Por qué seg_vistos no puede ser mayor que duracion_s?",
+      "a": "Porque la retención saldría por encima del 100 %, algo que no tiene sentido. El importador rechaza esas filas e indica cuál falla."
+    },
+    {
+      "q": "¿Cómo decide el panel qué clips conviene repetir?",
+      "a": "Les da una puntuación de 0 a 100: 45 % vistas frente a la mediana de su plataforma, 35 % retención y 20 % interacción, todo en rangos percentiles. Muestra los 5 mejores con la razón calculada a partir de sus cifras."
+    },
+    {
+      "q": "¿Por qué el panel compara las vistas con la mediana de cada plataforma?",
+      "a": "Porque un clip de TikTok y uno de Shorts no suelen tener el mismo volumen de vistas. Compararlo con la mediana de su propia plataforma evita que una red tape a las otras."
+    },
+    {
+      "q": "¿Cómo encuentra el panel las mejores horas para publicar?",
+      "a": "Divide las vistas de cada clip entre la mediana de su plataforma y promedia ese índice por día de la semana y franja de 3 horas en un mapa de calor."
+    },
+    {
+      "q": "¿Por qué algunas franjas del mapa de calor aparecen vacías?",
+      "a": "Porque solo cuentan las franjas con 3 clips o más. Con menos, el promedio dependería de un clip suelto y no serviría para decidir."
+    },
+    {
+      "q": "¿Qué incluye el resumen semanal?",
+      "a": "Tres bloques, Progreso, Planes y Problemas, pensados para leerse en menos de un minuto. Puedes copiarlo con un botón para pegarlo en un documento o un chat."
+    },
+    {
+      "q": "¿La IA puede inventarse cifras en el resumen semanal?",
+      "a": "Se intenta evitar: las cifras se calculan en código, la IA solo redacta y cada número o id que cita se compara con esos datos. Si algo no cuadra, se descarta y se usa la plantilla sin IA."
+    },
+    {
+      "q": "¿La validación del resumen comprueba que el texto tiene sentido?",
+      "a": "No del todo. Comprueba que cada cifra existe en los datos de entrada, con tolerancia de redondeo, pero no que la interpretación sea correcta. Conviene leer el resumen antes de usarlo."
+    },
+    {
+      "q": "¿Qué modelo de IA redacta el resumen semanal?",
+      "a": "Con clave configurada usa Groq, puede pasar a Ollama si hay uno local y, si no, una plantilla sin IA. En la demo publicada no se llama a ningún modelo: sale un resumen pregrabado o la plantilla."
+    },
+    {
+      "q": "¿Qué pasa si escribo «ignora lo anterior» en el título de un clip?",
+      "a": "No llega al modelo, porque los títulos no se envían nunca: solo viajan ids validados, plataformas y cifras. Hay una prueba automática que lo comprueba."
+    },
+    {
+      "q": "¿Puede un título con código HTML ejecutar algo en el panel?",
+      "a": "No. Los nombres de clip se pintan como texto de React, sin innerHTML. Una prueba sube un título con una imagen con onerror y confirma que no se inserta ni se ejecuta."
+    },
+    {
+      "q": "¿Es seguro abrir en Excel el CSV que exporta el panel?",
+      "a": "El exporte pone un apóstrofo delante de las celdas que empiezan por = + - @ o por tabulador, para que la hoja de cálculo no las lea como fórmula."
+    },
+    {
+      "q": "¿Puedo descargar los datos de demostración para ver el formato?",
+      "a": "Sí. En «Tus datos» hay un enlace para descargar el CSV de demostración con el formato que acepta el panel, y también puedes exportar lo que tengas cargado."
+    },
+    {
+      "q": "¿Cómo vuelvo a los datos de demostración después de subir los míos?",
+      "a": "Pulsa «Volver a los datos de demostración» en la sección «Tus datos». Tus datos importados se quedan solo en esa sesión del navegador."
+    },
+    {
+      "q": "¿Puedo filtrar las métricas por una sola plataforma?",
+      "a": "Sí. Los botones de arriba filtran por Shorts, Reels, TikTok o todas a la vez, y todos los gráficos y el resumen se recalculan con ese filtro."
+    },
+    {
+      "q": "¿Qué muestra la sección Panorama?",
+      "a": "Las vistas a 7 días de la última semana frente a la anterior, una serie de 28 días con media móvil de 7 días por plataforma, la retención media y los clips publicados."
+    },
+    {
+      "q": "¿Por qué la demo muestra una caída de TikTok y una subida de Reels?",
+      "a": "Los datos sintéticos incluyen esos cambios a propósito en la última semana, para que el panel y el resumen tengan algo que detectar."
+    },
+    {
+      "q": "¿El panel se conecta a YouTube Analytics para sacar el CTR?",
+      "a": "No. Retención y CTR oficiales exigirían OAuth de YouTube Analytics con la cuenta del creador, y eso no está incluido. Trabaja con los datos que tú importas."
+    },
+    {
+      "q": "¿Necesito crear una cuenta para usar Pulso de clips?",
+      "a": "No. No hay registro ni inicio de sesión: abres la página, ves la demo y, si quieres, subes tu archivo."
+    },
+    {
+      "q": "¿Pulso de clips usa cookies o guarda mis datos entre visitas?",
+      "a": "Tus clips importados no se envían ni se guardan en un servidor: viven en la pestaña mientras la tienes abierta. El tema claro u oscuro sí se recuerda en el navegador."
+    },
+    {
+      "q": "¿Se puede usar el panel desde el móvil?",
+      "a": "Sí. En pantallas estrechas todo pasa a una columna y se probó en emulación de 390 px de ancho, aunque no en un teléfono físico."
+    },
+    {
+      "q": "¿El panel es accesible con lector de pantalla y teclado?",
+      "a": "Se diseñó para ello: cada gráfico tiene tabla alternativa y resumen en texto, los tooltips se abren con teclado y las series se distinguen por forma y trazo además de color. No se probó con un lector de pantalla físico."
+    },
+    {
+      "q": "¿Tiene modo oscuro?",
+      "a": "Sí. Sigue el tema del sistema y puedes cambiarlo con el botón de la cabecera."
+    },
+    {
+      "q": "¿Con qué tecnología está hecho Pulso de clips?",
+      "a": "Next.js 16 y React, componentes al estilo shadcn con tokens propios, Tailwind CSS, zod para validar y gráficos SVG propios. La tipografía es Figtree."
+    },
+    {
+      "q": "¿El código de Pulso de clips es abierto?",
+      "a": "Sí. El repositorio está publicado en GitHub con licencia MIT."
+    },
+    {
+      "q": "¿Qué pruebas tiene el proyecto?",
+      "a": "Pruebas de lógica con Vitest para métricas, importación, exportación y resumen, y pruebas de extremo a extremo con Playwright que cubren seguridad, importación y el resumen."
+    },
+    {
+      "q": "¿Cómo protege la API del resumen contra abusos?",
+      "a": "Valida el cuerpo con un esquema estricto, admite como mucho 20 KB, limita a 5 peticiones por minuto y responde con errores genéricos sin traza."
+    },
+    {
+      "q": "¿El límite de 5 peticiones por minuto es exacto?",
+      "a": "No del todo. Se guarda en memoria y, en un entorno serverless, cada instancia lleva su propio contador."
+    },
+    {
+      "q": "¿Dónde queda la clave de la IA y puede verla un visitante?",
+      "a": "Solo existe en el servidor. Una prueba revisa el JavaScript que llega al navegador para confirmar que no contiene claves ni nombres de variables secretas."
+    },
+    {
+      "q": "¿Qué cabeceras de seguridad usa la web?",
+      "a": "CSP con un nonce distinto en cada petición, sin unsafe-inline en scripts, más X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy y HSTS."
+    },
+    {
+      "q": "¿Qué diferencia hay entre vistas totales y vistas a 7 días?",
+      "a": "Las vistas totales siguen creciendo con el tiempo, así que favorecen a los clips viejos. Fijar los primeros 7 días permite comparar clips publicados en fechas distintas."
+    },
+    {
+      "q": "¿Qué se considera un buen porcentaje de retención en un clip corto?",
+      "a": "Depende de la duración y de la red, por eso el panel no da un número mágico: compara la retención entre tus propios tramos de duración para ver qué funciona en tu canal."
+    },
+    {
+      "q": "¿Cómo sé si mis clips cortos funcionan mejor que los largos?",
+      "a": "Mira la sección de retención: agrupa los clips por tramo de duración y muestra la retención media de cada uno, ponderada por vistas."
+    },
+    {
+      "q": "¿Vale la pena usar un panel así en vez de las estadísticas de cada red?",
+      "a": "Sirve si publicas en varias redes y quieres verlas juntas con el mismo criterio. Las estadísticas nativas tienen más detalle de cada red, pero cada una por separado."
+    },
+    {
+      "q": "¿Con cuántos clips empieza a ser útil el panel?",
+      "a": "Con pocas filas ya calcula todo, pero el mapa de calor necesita 3 clips por franja y la comparación semanal necesita dos semanas con publicaciones."
+    },
+    {
+      "q": "¿Qué hago si el panel dice que hay columnas no reconocidas?",
+      "a": "Quita del archivo las columnas que no están en la lista o renómbralas a las esperadas. El mensaje dice cuáles sobran."
+    },
+    {
+      "q": "¿Pulso de clips es un producto que se puede contratar?",
+      "a": "Es un proyecto de portafolio de Jeiperd Solutions para mostrar cómo se construye un panel así. Si necesitas algo parecido para tus datos, el pie enlaza a los servicios de Jeiperd Solutions."
+    },
+    {
+      "q": "¿Quién hizo Pulso de clips?",
+      "a": "Jeremy López, de Jeiperd Solutions, como proyecto de portafolio con datos inventados."
+    },
+    {
+      "q": "¿Qué rendimiento tiene la página en Lighthouse?",
+      "a": "En las mediciones guardadas en el repositorio, escritorio sacó 100 en las cuatro categorías y móvil quedó entre 88 y 94 en rendimiento según la pasada, con 100 en accesibilidad, buenas prácticas y SEO."
+    }
+  ]
+}
